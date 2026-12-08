@@ -1,0 +1,402 @@
+AI
+ML
+LLM
+LLMs
+GPT
+ChatGPT
+OpenAI
+Anthropic
+Claude
+Gemini
+Llama
+Mistral
+Mixtral
+DeepSeek
+Qwen
+Hugging Face
+PyTorch
+TensorFlow
+JAX
+Keras
+scikit-learn
+NumPy
+pandas
+Polars
+Matplotlib
+seaborn
+Jupyter
+Jupyter Notebook
+Colab
+CUDA
+ROCm
+NVIDIA
+GPU
+TPU
+VRAM
+Ollama
+llama.cpp
+whisper.cpp
+Whisper
+vLLM
+LangChain
+LlamaIndex
+RAG
+embeddings
+vector database
+Pinecone
+Chroma
+FAISS
+pgvector
+transformer
+attention
+self-attention
+tokenizer
+tokens
+context window
+fine-tuning
+LoRA
+QLoRA
+RLHF
+DPO
+quantization
+GGUF
+inference
+pretraining
+hyperparameters
+epoch
+batch size
+learning rate
+gradient descent
+backpropagation
+overfitting
+regularization
+dropout
+softmax
+ReLU
+CNN
+RNN
+LSTM
+GAN
+diffusion model
+Stable Diffusion
+Midjourney
+DALL-E
+multimodal
+zero-shot
+few-shot
+chain of thought
+prompt engineering
+hallucination
+benchmark
+MMLU
+eval
+agentic
+MCP
+precision
+recall
+F1 score
+AUC
+ROC
+regression
+classification
+clustering
+k-means
+random forest
+XGBoost
+SQL
+ETL
+data pipeline
+Spark
+Databricks
+Snowflake
+BigQuery
+dbt
+Airflow
+Kaggle
+GPT-4
+GPT-4o
+GPT-5
+o1
+o3
+o4-mini
+Claude Opus
+Claude Sonnet
+Claude Haiku
+Claude Code
+Gemini Pro
+Gemini Flash
+Gemma
+Llama 3
+Llama 4
+Phi-3
+Phi-4
+Grok
+xAI
+Cohere
+Command R
+Perplexity
+Copilot
+GitHub Copilot
+Cursor
+Windsurf
+Codex
+Devin
+Google DeepMind
+DeepMind
+Meta AI
+Microsoft Research
+Nvidia NIM
+TensorRT
+ONNX
+ONNX Runtime
+OpenVINO
+Core ML
+MLX
+Apple Silicon
+Triton
+cuDNN
+NCCL
+H100
+H200
+B200
+A100
+RTX 4090
+Blackwell
+Hopper
+DGX
+TPU v5
+Groq
+Cerebras
+SambaNova
+Together AI
+Replicate
+Modal
+RunPod
+Lambda Labs
+CoreWeave
+SageMaker
+Vertex AI
+Azure OpenAI
+Bedrock
+Weights & Biases
+W&B
+MLflow
+Comet
+TensorBoard
+Optuna
+Ray
+Dask
+Hugging Face Hub
+Transformers
+Diffusers
+PEFT
+TRL
+Accelerate
+DeepSpeed
+FSDP
+Megatron
+safetensors
+GPTQ
+AWQ
+EXL2
+bitsandbytes
+LM Studio
+Open WebUI
+text-generation-webui
+ComfyUI
+Automatic1111
+SDXL
+Flux
+ControlNet
+LoRA adapter
+DreamBooth
+textual inversion
+CLIP
+ViT
+BERT
+RoBERTa
+T5
+BART
+Mamba
+mixture of experts
+MoE
+SwiGLU
+RoPE
+rotary embeddings
+KV cache
+flash attention
+FlashAttention
+speculative decoding
+beam search
+greedy decoding
+temperature
+top-p
+top-k
+nucleus sampling
+logits
+cross-entropy
+loss function
+optimizer
+Adam
+AdamW
+SGD
+learning rate schedule
+warmup
+cosine decay
+weight decay
+gradient clipping
+mixed precision
+FP16
+BF16
+FP8
+INT8
+INT4
+distillation
+knowledge distillation
+pruning
+sparsity
+synthetic data
+data augmentation
+labeling
+annotation
+ground truth
+train/test split
+validation set
+cross-validation
+k-fold
+holdout
+data leakage
+feature engineering
+feature store
+one-hot encoding
+normalization
+standardization
+PCA
+t-SNE
+UMAP
+SVM
+logistic regression
+linear regression
+decision tree
+gradient boosting
+LightGBM
+CatBoost
+naive Bayes
+k-nearest neighbors
+KNN
+DBSCAN
+anomaly detection
+time series
+ARIMA
+Prophet
+reinforcement learning
+Q-learning
+PPO
+policy gradient
+reward model
+Constitutional AI
+RLAIF
+GRPO
+SFT
+supervised fine-tuning
+instruction tuning
+alignment
+red teaming
+jailbreak
+prompt injection
+guardrails
+evals
+SWE-bench
+HumanEval
+GPQA
+ARC-AGI
+LMArena
+Chatbot Arena
+leaderboard
+tool use
+function calling
+structured output
+JSON mode
+system prompt
+context length
+long context
+retrieval
+reranker
+hybrid search
+BM25
+cosine similarity
+semantic search
+chunking
+Weaviate
+Qdrant
+Milvus
+LanceDB
+agent
+multi-agent
+AutoGen
+CrewAI
+LangGraph
+DSPy
+Model Context Protocol
+A2A
+speech-to-text
+STT
+TTS
+text-to-speech
+ASR
+OCR
+computer vision
+NLP
+NLU
+object detection
+YOLO
+segmentation
+SAM
+Segment Anything
+pose estimation
+diarization
+pyannote
+Vosk
+Kaldi
+wav2vec
+Parakeet
+faster-whisper
+CTranslate2
+data lake
+data warehouse
+lakehouse
+Delta Lake
+Apache Iceberg
+Parquet
+Arrow
+Apache Spark
+PySpark
+Hadoop
+Hive
+Presto
+Trino
+Flink
+Kafka Streams
+Fivetran
+Airbyte
+Looker
+Power BI
+Tableau
+Metabase
+Superset
+Streamlit
+Gradio
+Plotly
+Dash
+R
+RStudio
+tidyverse
+ggplot2
+SciPy
+statsmodels
+SymPy
+p-value
+confidence interval
+null hypothesis
+Bayesian
+A/B testing

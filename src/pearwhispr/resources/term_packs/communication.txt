@@ -1,0 +1,299 @@
+Slack
+Microsoft Teams
+Zoom
+Google Meet
+Outlook
+Gmail
+Notion
+Confluence
+Jira
+Asana
+Trello
+Monday.com
+ClickUp
+Linear
+Loom
+Miro
+Calendly
+Salesforce
+HubSpot
+SharePoint
+OneDrive
+Google Drive
+Dropbox
+stand-up
+one-on-one
+1:1
+all-hands
+off-site
+kickoff
+retro
+retrospective
+sprint
+backlog
+roadmap
+OKRs
+KPIs
+KPI
+ROI
+EOD
+EOW
+ETA
+FYI
+ASAP
+TBD
+PTO
+OOO
+WFH
+CC
+BCC
+agenda
+action items
+follow-up
+deliverables
+stakeholders
+alignment
+bandwidth
+circle back
+touch base
+deep dive
+low-hanging fruit
+synergy
+escalation
+postmortem
+headcount
+onboarding
+offboarding
+performance review
+HR
+CEO
+CTO
+CFO
+COO
+CMO
+VP
+SVP
+C-suite
+B2B
+B2C
+SLA
+NDA
+RFP
+RFQ
+SOW
+P&L
+Q1
+Q2
+Q3
+Q4
+YoY
+QoQ
+MoM
+fiscal year
+quarterly
+cross-functional
+async
+asynchronous
+time zone
+UTC
+EOD Friday
+LinkedIn
+Webex
+Google Workspace
+Microsoft 365
+Office 365
+Google Calendar
+Google Docs
+Google Sheets
+Google Slides
+Excel
+PowerPoint
+Word
+Keynote
+Airtable
+Smartsheet
+Basecamp
+Wrike
+Workday
+BambooHR
+Greenhouse
+Lever
+Gusto
+Rippling
+Zendesk
+Intercom
+Freshdesk
+Front
+Superhuman
+Otter.ai
+Fireflies
+Grammarly
+Coda
+Lucidchart
+DocuSign
+Okta
+quarter
+end of quarter
+EOQ
+end of month
+EOM
+COB
+close of business
+WIP
+TL;DR
+IMO
+IIRC
+AFAIK
+RSVP
+FAQ
+SOP
+RACI
+SWOT
+OKR
+north star metric
+burn rate
+runway
+ARR
+MRR
+NPS
+CSAT
+churn rate
+pipeline
+forecast
+quota
+headcount planning
+reorg
+restructuring
+layoffs
+RIF
+hiring freeze
+offer letter
+job description
+JD
+recruiter
+hiring manager
+interview loop
+phone screen
+take-home assignment
+onsite
+background check
+references
+compensation
+equity
+RSUs
+stock options
+vesting
+cliff
+bonus
+401(k) match
+benefits
+PTO policy
+parental leave
+sick leave
+remote-first
+hybrid
+in-office
+return to office
+RTO
+hot desking
+coworking
+standup meeting
+town hall
+skip-level
+offsite
+team building
+brainstorm
+whiteboard
+workshop
+breakout room
+agenda item
+meeting notes
+minutes
+recap
+async update
+status update
+weekly sync
+check-in
+heads-up
+ping me
+loop in
+looping in
+reply all
+out of office
+calendar invite
+hard stop
+double-booked
+reschedule
+push back
+pushback
+buy-in
+sign-off
+greenlight
+blocker
+dependency
+critical path
+Gantt chart
+milestone
+deadline
+timeline
+scope
+priorities
+prioritization
+MoSCoW
+Eisenhower matrix
+Kanban
+Scrum
+Scrum Master
+product owner
+product manager
+PM
+program manager
+project manager
+PMO
+Agile
+Waterfall
+sprint planning
+sprint review
+velocity
+story points
+epic
+user story
+acceptance criteria
+definition of done
+stakeholder management
+change management
+escalation path
+incident report
+root cause analysis
+RCA
+lessons learned
+best practices
+playbook
+runbook
+handbook
+onboarding doc
+knowledge base
+wiki
+intranet
+compliance
+code of conduct
+DEI
+ERG
+mentorship
+coaching
+feedback
+360 review
+PIP
+performance improvement plan
+promotion
+career ladder
+IC
+individual contributor
+people manager
+direct report
+manager of managers
+leadership team
+board meeting
+board of directors
+investor update
+shareholder

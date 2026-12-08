@@ -1188,7 +1188,7 @@ class SpeechRecognitionManager:
             logger.info("VOSK engine initialized successfully.")
             if (
                 self.dictionary_manager is not None
-                and self.dictionary_manager.terms_enabled()
+                and self.dictionary_manager.bias_active()
                 and not self._vosk_dictionary_warned
             ):
                 self._vosk_dictionary_warned = True

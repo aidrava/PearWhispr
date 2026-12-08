@@ -21,6 +21,17 @@ unchanged; PearWhispr is distributed under the same license. The full source is 
 - Defaults tuned for 2-core / 4-thread laptops (e.g. i3-8145U, UHD 620): whisper.cpp
   `base.en`, English, 2 threads, VAD sensitivity 4, PipeWire input, a punctuation
   priming prompt.
+- Term packs in Settings > Custom dictionary: 12 built-in vocabularies (development,
+  design, business, freelancing, politics, finance, marketing, medical, legal,
+  AI & data science, gaming, Linux & pearOS), each 300-440 terms, all off by default.
+  Each pack has its own switch. Packs are copied to `~/.config/pearwhispr/term_packs/` on
+  first use, where you can edit them (Edit button, Reset to default) or add your own
+  (New pack…). Your own custom terms always go into the Whisper prompt first. Enabled
+  packs fill the rest of `dictionary.max_words`: terms you said recently come first,
+  then the packs take turns. Separately, the full packs fix casing in transcripts
+  (`github` becomes `GitHub`, `pipewire` becomes `PipeWire`). Only distinctive spellings
+  are changed, so ordinary words are left alone. Packs work even when your own custom
+  terms are turned off.
 - Upstream update checks off by default (upstream releases do not apply to the fork).
 - Simplified user-level `install.sh` / `uninstall.sh`; no tests, web site or packaging
   recipes from upstream.

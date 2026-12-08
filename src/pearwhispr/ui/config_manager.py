@@ -321,6 +321,11 @@ DEFAULT_CONFIG = {
         "file_path": os.path.join(CONFIG_DIR, "dictionary.txt"),
         "max_words": 200,
     },
+    "term_packs": {
+        # Built-in vocabulary packs (ids from pearwhispr.term_packs) merged
+        # after the user's own custom terms, within dictionary.max_words.
+        "enabled": [],
+    },
     "advanced": {
         "power_user_mode": False,
         "debug_logging": False,

@@ -3679,7 +3679,20 @@ class SettingsDialog(AboutSectionMixin):
         self.dictionary_terms_scroller = Gtk.ScrolledWindow()
         self.dictionary_terms_scroller.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         self.dictionary_terms_scroller.set_shadow_type(Gtk.ShadowType.NONE)
-        self.dictionary_terms_scroller.add(terms_group)
+        terms_page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
+        terms_page.pack_start(terms_group, False, False, 0)
+        self.term_packs_group = PreferencesGroup(
+            title="Term packs",
+            description=(
+                "Ready-made vocabularies merged after your own terms, within the word limit. "
+                "Terms you said recently are offered first; distinctive spellings "
+                "(GitHub, PipeWire, HIPAA) are also fixed in transcripts. Packs are editable "
+                "files in ~/.config/pearwhispr/term_packs/."
+            ),
+            keywords=("dictionary", "packs", "vocabulary", "terms"),
+        )
+        terms_page.pack_start(self.term_packs_group, False, False, 0)
+        self.dictionary_terms_scroller.add(terms_page)
         self.dictionary_management_stack.add_titled(
             self.dictionary_terms_scroller, "terms", "Custom terms"
         )
@@ -3748,6 +3761,134 @@ class SettingsDialog(AboutSectionMixin):
             "focus-out-event", self._on_dictionary_terms_path_changed
         )
         self.dictionary_terms_file_button.connect("file-set", self._on_dictionary_terms_file_chosen)
+
+    def _refresh_term_packs(self) -> None:
+        """Rebuild one row per term pack (switch + Edit), plus a New pack row."""
+        from .. import term_packs as tp
+
+        group = getattr(self, "term_packs_group", None)
+        if group is None:
+            return
+        group.clear_rows()
+        enabled = set(tp.enabled_packs(self.config_manager))
+        for pack in tp.list_packs():
+            controls = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+            edit = Gtk.Button(label="Edit")
+            edit.set_valign(Gtk.Align.CENTER)
+            edit.set_tooltip_text(f"Edit the {pack.name} word list")
+            edit.connect("clicked", lambda _b, p=pack: self._edit_term_pack(p))
+            switch = Gtk.Switch()
+            switch.set_valign(Gtk.Align.CENTER)
+            switch.set_active(pack.id in enabled)
+            switch.get_accessible().set_name(f"Use {pack.name} term pack")
+            switch.connect("state-set", self._on_term_pack_toggled, pack.id)
+            controls.pack_start(edit, False, False, 0)
+            controls.pack_start(switch, False, False, 0)
+            count = len(tp.load_pack(pack.id))
+            group.add_row(
+                PreferenceRow(
+                    title=pack.name,
+                    subtitle=f"{pack.description} · {count} terms",
+                    widget=controls,
+                )
+            )
+        new_button = Gtk.Button(label="New pack…")
+        new_button.set_valign(Gtk.Align.CENTER)
+        new_button.connect("clicked", self._on_new_term_pack)
+        group.add_row(
+            PreferenceRow(
+                title="Add your own pack",
+                subtitle="Create a named word list you can switch on and off",
+                widget=new_button,
+            )
+        )
+        group.show_all()
+
+    def _on_term_pack_toggled(self, widget: Any, state: bool, pack_id: str) -> bool:
+        """Persist a pack switch; the running service picks it up on the next utterance."""
+        from .. import term_packs as tp
+
+        if self._initializing or self._applying_settings:
+            return False
+        if not tp.set_pack_enabled(self.config_manager, pack_id, bool(state)):
+            self.dictionary_feedback_label.set_text("Could not save term pack setting.")
+            return True
+        return False
+
+    def _on_new_term_pack(self, _button: Any) -> None:
+        from .. import term_packs as tp
+
+        dialog = Gtk.Dialog(title="New term pack", transient_for=self, modal=True)
+        dialog.add_buttons("Cancel", Gtk.ResponseType.CANCEL, "Create", Gtk.ResponseType.OK)
+        box = dialog.get_content_area()
+        box.set_spacing(8)
+        box.set_border_width(12)
+        name_entry = Gtk.Entry(placeholder_text="Pack name")
+        desc_entry = Gtk.Entry(placeholder_text="Short description (optional)")
+        name_entry.set_activates_default(True)
+        dialog.set_default_response(Gtk.ResponseType.OK)
+        box.pack_start(name_entry, False, False, 0)
+        box.pack_start(desc_entry, False, False, 0)
+        dialog.show_all()
+        response = dialog.run()
+        name, desc = name_entry.get_text().strip(), desc_entry.get_text().strip()
+        dialog.destroy()
+        if response != Gtk.ResponseType.OK or not name:
+            return
+        pack_id = tp.create_pack(name, desc)
+        if pack_id is None:
+            self.dictionary_feedback_label.set_text("Could not create term pack.")
+            return
+        self._refresh_term_packs()
+        self._edit_term_pack(next(p for p in tp.list_packs() if p.id == pack_id))
+
+    def _edit_term_pack(self, pack: Any) -> None:
+        """Edit a pack's word list in a text dialog (one term per line)."""
+        from .. import term_packs as tp
+
+        reset_or_delete = 1
+        dialog = Gtk.Dialog(title=f"Edit term pack: {pack.name}", transient_for=self, modal=True)
+        dialog.add_button("Reset to default" if pack.builtin else "Delete pack", reset_or_delete)
+        dialog.add_buttons("Cancel", Gtk.ResponseType.CANCEL, "Save", Gtk.ResponseType.OK)
+        dialog.set_default_size(460, 520)
+        area = dialog.get_content_area()
+        area.set_spacing(8)
+        area.set_border_width(12)
+        hint = Gtk.Label(
+            label="One term per line, most important first, with the exact spelling and "
+            "capitalisation you want. Lines starting with # are comments.",
+            xalign=0,
+        )
+        hint.set_line_wrap(True)
+        area.pack_start(hint, False, False, 0)
+        view = Gtk.TextView()
+        view.set_monospace(True)
+        view.get_buffer().set_text(tp.read_pack_text(pack.id))
+        scroller = Gtk.ScrolledWindow()
+        scroller.set_vexpand(True)
+        scroller.add(view)
+        area.pack_start(scroller, True, True, 0)
+        dialog.show_all()
+        response = dialog.run()
+        buffer = view.get_buffer()
+        text = buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), False)
+        dialog.destroy()
+        ok = True
+        if response == Gtk.ResponseType.OK:
+            ok = tp.save_pack_text(pack.id, text)
+            message = f"Saved term pack {pack.name}."
+        elif response == reset_or_delete and pack.builtin:
+            ok = tp.reset_pack(pack.id)
+            message = f"Reset {pack.name} to its default terms."
+        elif response == reset_or_delete:
+            ok = tp.delete_pack(pack.id)
+            if ok:
+                tp.set_pack_enabled(self.config_manager, pack.id, False)
+            message = f"Deleted term pack {pack.name}."
+        else:
+            return
+        self.dictionary_feedback_label.set_text(message if ok else "Could not update term pack.")
+        self._refresh_term_packs()
 
     def _on_dictionary_terms_enabled(self, widget: Any, state: bool) -> bool:
         """Persist terms enablement and restore the control when persistence fails."""
@@ -4050,6 +4191,7 @@ class SettingsDialog(AboutSectionMixin):
         """Rebuild custom dictionary controls from the live, file-backed state."""
         if not hasattr(self, "dictionary_terms_enabled_switch"):
             return
+        self._refresh_term_packs()
         if self.dictionary_manager is None:
             self.dictionary_terms_enabled_switch.set_sensitive(False)
             self.dictionary_terms_status_label.set_text("Custom dictionary support is unavailable.")

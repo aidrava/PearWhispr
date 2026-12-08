@@ -1,0 +1,304 @@
+Upwork
+Fiverr
+Toptal
+Freelancer.com
+PeoplePerHour
+Guru
+99designs
+Contra
+Malt
+LinkedIn
+Behance
+Dribbble
+Stripe
+PayPal
+Wise
+Payoneer
+Revolut
+QuickBooks
+FreshBooks
+Xero
+Wave
+Bonsai
+HoneyBook
+Harvest
+Toggl
+Clockify
+Calendly
+DocuSign
+PandaDoc
+Notion
+Trello
+invoice
+invoicing
+retainer
+deposit
+upfront
+milestone
+hourly rate
+day rate
+flat fee
+fixed price
+scope of work
+SOW
+scope creep
+statement of work
+proposal
+quote
+estimate
+contract
+subcontractor
+independent contractor
+1099
+W-9
+W-8BEN
+VAT
+GST
+sales tax
+self-employed
+sole proprietor
+LLC
+S corp
+EIN
+net 30
+net 15
+late fee
+kill fee
+revisions
+deliverables
+deadline
+turnaround
+portfolio
+case study
+testimonial
+referral
+cold email
+pitch
+lead
+client onboarding
+discovery call
+NDA
+IP
+intellectual property
+work for hire
+white label
+upsell
+billable hours
+non-billable
+timesheet
+expense report
+deductible
+quarterly taxes
+estimated taxes
+gig
+side hustle
+niche
+personal brand
+Freelancer
+Workana
+Truelancer
+FlexJobs
+We Work Remotely
+Remote OK
+AngelList
+Wellfound
+Dribbble Pro
+ArtStation
+Codeable
+Gun.io
+Arc.dev
+Braintrust
+Catalant
+Upwork Connects
+Upwork Plus
+Fiverr Pro
+Fiverr gig
+Top Rated Plus
+Rising Talent
+Job Success Score
+JSS
+Upwork escrow
+connects
+boosted proposal
+Stripe Invoicing
+Square
+Venmo
+Zelle
+Cash App
+Google Pay
+Apple Pay
+SWIFT
+IBAN
+ACH
+wire transfer
+bank transfer
+routing number
+FX fee
+exchange rate
+USD
+EUR
+GBP
+INR
+AUD
+CAD
+GSTIN
+PAN card
+TDS
+Form 16A
+ITR
+HMRC
+Self Assessment
+UTR
+IRS
+Schedule C
+Schedule SE
+self-employment tax
+1099-NEC
+1099-K
+W-8BEN-E
+Wise Business
+Mercury
+Novo
+Lili
+Found
+Bench
+Gusto
+Deel
+Remote.com
+Oyster
+Rippling
+Indy
+Moxie
+Dubsado
+17hats
+Plutio
+AND.CO
+Hectic
+Notion template
+Airtable
+Loom
+Zoom
+Google Meet
+Slack Connect
+Typeform
+Tally
+Jotform
+Google Forms
+Canva
+Carrd
+Framer
+Webflow
+Squarespace
+Wix
+WordPress
+Substack
+Gumroad
+Lemon Squeezy
+Patreon
+Ko-fi
+Buy Me a Coffee
+Teachable
+Kajabi
+Podia
+ConvertKit
+Kit
+Beehiiv
+MailerLite
+Toggl Track
+RescueTime
+Hubstaff
+Time Doctor
+Pomodoro
+weekly rate
+value-based pricing
+project-based pricing
+package pricing
+tiered pricing
+rush fee
+minimum engagement
+payment terms
+payment schedule
+50% upfront
+net 60
+due on receipt
+past due
+overdue
+payment reminder
+collections
+chargeback
+refund
+dispute
+mediation
+arbitration clause
+indemnity
+limitation of liability
+termination clause
+cancellation policy
+change order
+change request
+revision rounds
+out of scope
+in scope
+handover
+handoff
+final files
+source files
+usage rights
+licensing
+exclusivity
+non-solicitation
+confidentiality
+retainer agreement
+master services agreement
+MSA
+SLA
+statement of work SOW
+contract renewal
+rate increase
+client offboarding
+client portal
+kickoff call
+check-in call
+status report
+weekly update
+feedback loop
+red flags
+ghosting
+lowball
+upselling
+cross-selling
+repeat client
+long-term client
+anchor client
+pipeline
+lead generation
+outreach
+warm intro
+networking
+elevator pitch
+USP
+positioning
+niche down
+specialist
+generalist
+digital nomad
+coworking space
+home office
+work-life balance
+burnout
+imposter syndrome
+emergency fund
+business account
+sole trader
+limited company
+Ltd
+GmbH
+Pvt Ltd
+LLP
+business license
+professional liability insurance
+E&O insurance
+health insurance
+retirement account
+SEP IRA
+Solo 401(k)

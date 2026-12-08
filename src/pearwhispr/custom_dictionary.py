@@ -142,6 +142,9 @@ class CustomDictionaryManager:
     ) -> None:
         self.config = config_manager
         self._transient_terms_path = transient_terms_path
+        from .term_packs import PackSelector
+
+        self._pack_selector = PackSelector()
 
     @property
     def is_transient_terms(self) -> bool:
@@ -527,37 +530,49 @@ class CustomDictionaryManager:
             logger.warning("Invalid custom terms limit %r; using %d", max_terms, DEFAULT_MAX_TERMS)
             return DEFAULT_MAX_TERMS
 
+    def packs_enabled(self) -> list[str]:
+        """Return enabled built-in term pack ids (see ``pearwhispr.term_packs``)."""
+        from .term_packs import enabled_packs
+
+        return enabled_packs(self.config)
+
+    def bias_active(self) -> bool:
+        """Return whether user terms or any term pack would bias recognition."""
+        return self.terms_enabled() or bool(self.packs_enabled())
+
+    def _collect_bias_terms(self, max_term_characters: Optional[int] = None) -> list[str]:
+        """User terms first, then enabled packs round-robin, within ``max_words``."""
+        limit = self._max_bias_terms()
+        terms: list[str] = []
+        if self.terms_enabled():
+            path = self.terms_path()
+            if path is not None:
+                terms.extend(
+                    self._iter_terms_for_prompt(
+                        path, limit, max_term_characters=max_term_characters
+                    )
+                )
+        remaining = limit - len(terms)
+        packs = self.packs_enabled()
+        if remaining > 0 and packs:
+            seen = {" ".join(term.split()).casefold() for term in terms}
+            terms.extend(self._pack_selector.select(packs, remaining, seen))
+        return terms
+
     def build_bias_terms(self) -> list[str]:
-        """Return the enabled terms as a list, bounded by ``dictionary.max_words``.
+        """Return user terms plus enabled pack terms, bounded by ``dictionary.max_words``.
 
         Used by engines that accept vocabulary as discrete entries (for
         example Mistral's ``context_bias``) rather than one prompt string.
         Terms longer than ``MAX_TERM_CHARACTERS`` are skipped.
         """
-        if not self.terms_enabled():
-            return []
-        path = self.terms_path()
-        if path is None:
-            return []
-        return list(
-            self._iter_terms_for_prompt(
-                path,
-                self._max_bias_terms(),
-                max_term_characters=MAX_TERM_CHARACTERS,
-            )
-        )
+        return self._collect_bias_terms(MAX_TERM_CHARACTERS)
 
     def build_initial_prompt(self) -> Optional[str]:
-        """Build the current Whisper prompt from enabled terms, if any."""
-        if not self.terms_enabled():
-            return None
-        max_terms = self._max_bias_terms()
-        path = self.terms_path()
-        if path is None:
-            return None
+        """Build the current Whisper prompt from user terms and enabled packs, if any."""
         prompt_terms: list[str] = []
         prompt_characters = 0
-        for term in self._iter_terms_for_prompt(path, max_terms):
+        for term in self._collect_bias_terms():
             additional_characters = len(term) + (1 if prompt_terms else 0)
             if prompt_characters + additional_characters > MAX_PROMPT_CHARACTERS:
                 logger.warning("Custom terms prompt reached %d characters", MAX_PROMPT_CHARACTERS)
@@ -679,8 +694,12 @@ class CustomDictionaryManager:
         )
 
     def apply_corrections(self, text: str) -> str:
-        """Live-reload and apply corrections to a completed transcript."""
-        return apply_corrections(text, self.get_corrections())
+        """Live-reload and apply corrections, then term-pack case fix-ups."""
+        text = apply_corrections(text, self.get_corrections())
+        packs = self.packs_enabled()
+        if packs:
+            text = self._pack_selector.fix_and_note(text, packs)
+        return text
 
     def terms_status(self) -> str:
         """Return a concise, user-facing description of the custom terms file."""

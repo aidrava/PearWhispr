@@ -1,0 +1,346 @@
+S&P 500
+Nasdaq
+Dow Jones
+NYSE
+FTSE
+Nikkei
+Sensex
+Nifty
+SEC
+FINRA
+Federal Reserve
+the Fed
+ECB
+RBI
+FOMC
+ETF
+ETFs
+index fund
+mutual fund
+hedge fund
+private equity
+venture capital
+VC
+IPO
+SPAC
+EBITDA
+EPS
+P/E ratio
+ROI
+ROE
+ROA
+CAGR
+APR
+APY
+YTD
+QoQ
+YoY
+basis points
+bps
+dividend
+dividend yield
+market cap
+blue chip
+large cap
+small cap
+bull market
+bear market
+volatility
+VIX
+liquidity
+leverage
+margin call
+short selling
+options
+calls
+puts
+futures
+derivatives
+bonds
+Treasury
+T-bills
+yield curve
+coupon
+maturity
+inflation
+CPI
+PPI
+GDP
+recession
+stagflation
+quantitative easing
+interest rate
+401(k)
+Roth IRA
+IRA
+HSA
+capital gains
+amortization
+depreciation
+accrual
+accounts receivable
+accounts payable
+balance sheet
+cash flow
+income statement
+P&L
+GAAP
+IFRS
+audit
+CPA
+CFA
+fintech
+Bitcoin
+Ethereum
+crypto
+stablecoin
+blockchain
+DeFi
+Vanguard
+Fidelity
+Charles Schwab
+Robinhood
+BlackRock
+Goldman Sachs
+JPMorgan
+Morgan Stanley
+Bloomberg
+diversification
+asset allocation
+rebalancing
+dollar-cost averaging
+compound interest
+Wall Street
+Main Street
+Bank of England
+Bank of Japan
+People's Bank of China
+SEBI
+NSE
+BSE
+LSE
+Euronext
+Hang Seng
+DAX
+CAC 40
+Russell 2000
+MSCI
+Morningstar
+Moody's
+S&P Global
+Fitch
+Experian
+Equifax
+TransUnion
+FICO
+credit score
+credit report
+Visa
+Mastercard
+American Express
+Amex
+Discover
+Citi
+Citigroup
+Bank of America
+Wells Fargo
+HSBC
+Barclays
+UBS
+Deutsche Bank
+BNP Paribas
+Santander
+HDFC
+ICICI
+SBI
+Kotak
+Zerodha
+Groww
+Upstox
+Paytm
+UPI
+NEFT
+RTGS
+IMPS
+SIP
+NAV
+AUM
+expense ratio
+load fee
+ELSS
+PPF
+EPF
+NPS
+Section 80C
+TDS
+GST
+ITR
+Coinbase
+Binance
+Kraken
+Interactive Brokers
+E*Trade
+TD Ameritrade
+Webull
+eToro
+SoFi
+Chime
+Plaid
+Stripe
+Klarna
+Affirm
+buy now, pay later
+BNPL
+Berkshire Hathaway
+Warren Buffett
+Bridgewater
+Citadel
+Renaissance Technologies
+Sequoia
+Andreessen Horowitz
+a16z
+Y Combinator
+SoftBank
+Tiger Global
+seed round
+Series A
+Series B
+pre-money
+post-money
+valuation
+cap table
+dilution
+term sheet
+SAFE note
+convertible note
+down round
+unicorn
+decacorn
+exit
+acquisition
+M&A
+LBO
+leveraged buyout
+due diligence
+DCF
+discounted cash flow
+NPV
+IRR
+WACC
+free cash flow
+FCF
+operating margin
+gross margin
+net margin
+revenue
+top line
+bottom line
+COGS
+OPEX
+CAPEX
+working capital
+current ratio
+quick ratio
+debt-to-equity
+book value
+P/B ratio
+PEG ratio
+beta
+alpha
+Sharpe ratio
+standard deviation
+drawdown
+stop-loss
+limit order
+market order
+bid-ask spread
+order book
+day trading
+swing trading
+technical analysis
+fundamental analysis
+moving average
+RSI
+MACD
+Bollinger Bands
+candlestick
+support and resistance
+breakout
+short squeeze
+gamma squeeze
+meme stock
+penny stock
+OTC
+ADR
+REIT
+REITs
+commodities
+gold
+silver
+crude oil
+Brent
+WTI
+forex
+FX
+currency pair
+EUR/USD
+carry trade
+hedging
+arbitrage
+collateral
+underwriting
+securitization
+mortgage-backed securities
+MBS
+CDO
+credit default swap
+CDS
+junk bonds
+high-yield
+investment grade
+sovereign debt
+municipal bonds
+munis
+TIPS
+duration
+convexity
+yield to maturity
+inverted yield curve
+rate hike
+rate cut
+dovish
+hawkish
+soft landing
+hard landing
+tightening
+easing
+balance sheet runoff
+liquidity crunch
+bank run
+FDIC
+SIPC
+Basel III
+Dodd-Frank
+Sarbanes-Oxley
+SOX
+KYC
+AML
+fiduciary duty
+robo-advisor
+wealth management
+estate planning
+annuity
+term life insurance
+whole life insurance
+premium
+deductible
+copay
+escrow
+HELOC
+refinance
+amortization schedule
+fixed-rate mortgage
+adjustable-rate mortgage
+ARM
+down payment
+closing costs
