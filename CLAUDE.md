@@ -4,7 +4,8 @@ Keep upstream LICENSE/copyright notices. Document every divergence in README "ch
 ## Map (src/pearwhispr/)
 - main.py — startup, reads config, builds SpeechRecognitionManager
 - speech_recognition/recognition_manager.py — engines (whisper.cpp, vosk, faster-whisper, remote), Silero VAD, whisper.cpp transcribe (clip-sized `audio_ctx` speed patch), threads
-- custom_dictionary.py (+ term packs) — vocabulary → prompt / corrections
+- custom_dictionary.py — user vocabulary → prompt / corrections
+- term_packs.py + resources/term_packs/*.txt — built-in packs (copied to ~/.config/pearwhispr/term_packs/, editable); prompt order: user terms, recent pack terms, round-robin packs up to max_words; full packs drive case/spelling fixes
 - audio/ — capture (PortAudio; device "pipewire"), PipeWire/Pulse sources, ducking
 - ui/ — GTK3 tray, settings dialog, config_manager.py (defaults + schema); text_injection/ — typing backends
 - utils/whispercpp_model_info.py — model variants/URLs
