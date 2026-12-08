@@ -1,0 +1,126 @@
+[build-system]
+# >=77 for the SPDX license string below. No upper bound: Arch extra
+# python-setuptools is 84, and the AUR PKGBUILD builds with --no-isolation.
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pearwhispr"
+dynamic = ["version"]
+description = "PearWhispr: offline voice dictation for pearOS (fork of Vocalinux)"
+readme = "README.md"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [
+    {name = "Jatin K Malik", email = "jatinkrmalik@gmail.com"}
+]
+maintainers = [
+    {name = "pearOS"}
+]
+requires-python = ">=3.11"
+keywords = [
+    "voice", "dictation", "speech", "recognition",
+    "linux", "accessibility", "voice-typing", "speech-to-text"
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: X11 Applications :: GTK",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Desktop Environment :: Gnome",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Text Processing",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "pywhispercpp>=1.5.0,<2",
+    "pynput>=1.7.6,<2",
+    "evdev>=1.6.0,<2; sys_platform == 'linux'",
+    "requests>=2.28.0",
+    "PySocks>=1.7.1,<2",
+    "numpy>=1.22.0,<3",
+    "pyaudio>=0.2.13",
+    "PyGObject; sys_platform == 'linux'",
+    "psutil>=5.9.0,<8",
+]
+
+[project.optional-dependencies]
+vosk = [
+    "vosk>=0.3.45,<0.4",
+]
+whisper = [
+    "openai-whisper>=20231117",
+    "torch>=2.13.0",
+]
+parakeet = [
+    "sherpa-onnx>=1.12.0,<2",
+    # Match the locked sherpa-onnx version; bump both together. armv7l wheels omit this
+    # dependency metadata, and the export test enforces the matching core pin.
+    "sherpa-onnx-core==1.13.7; platform_machine != 'armv7l'",
+]
+faster_whisper = [
+    "faster-whisper>=1.0.0,<2",
+]
+vad = [
+    "onnxruntime>=1.16.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "pytest-mock>=3.10.0",
+    "pytest-timeout>=2.1.0",
+    "pre-commit>=3.0.0",
+    "mypy>=1.0.0",
+    "pyyaml>=6.0,<7",
+]
+docs = [
+    "sphinx>=6.0.0",
+    "sphinx-rtd-theme>=1.2.0",
+]
+
+# Formatters and linters, deliberately outside the `dev` extra: `uv sync
+# --only-group lint` installs them without the project, so the lint job needs
+# no portaudio/girepository headers to build pyaudio and PyGObject.
+[project.scripts]
+pearwhispr = "pearwhispr.main:main"
+
+[project.gui-scripts]
+pearwhispr-gui = "pearwhispr.main:main"
+
+[project.urls]
+Upstream = "https://github.com/VocaHQ/vocalinux"
+
+[tool.setuptools]
+# Resource dirs carry no .py files, but setuptools still treats them as packages.
+packages = [
+    "pearwhispr",
+    "pearwhispr.audio",
+    "pearwhispr.gateway_embed",
+    "pearwhispr.resources",
+    "pearwhispr.resources.icons",
+    "pearwhispr.resources.icons.scalable",
+    "pearwhispr.resources.sounds",
+    "pearwhispr.speech_recognition",
+    "pearwhispr.speech_recognition.data",
+    "pearwhispr.speech_recognition.engines",
+    "pearwhispr.text_injection",
+    "pearwhispr.ui",
+    "pearwhispr.ui.keyboard_backends",
+    "pearwhispr.utils",
+]
+package-dir = {"" = "src"}
+
+[tool.setuptools.dynamic]
+version = {attr = "pearwhispr.version.__version__"}
+
+[tool.setuptools.package-data]
+"*" = ["*.svg", "*.wav", "*.onnx"]
+"pearwhispr" = ["resources/**/*"]
+"pearwhispr.speech_recognition" = ["data/*.onnx", "data/LICENSE"]
+"pearwhispr.utils" = ["model_checksums.txt"]
+

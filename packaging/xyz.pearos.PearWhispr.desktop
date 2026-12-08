@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=PearWhispr
+GenericName=Voice Dictation
+Comment=Offline voice typing for pearOS (fork of Vocalinux)
+Exec=pearwhispr
+Icon=pearwhispr
+Terminal=false
+Categories=Utility;Accessibility;
+Keywords=voice;dictation;speech;whisper;typing;
+StartupNotify=false
+StartupWMClass=pearwhispr
