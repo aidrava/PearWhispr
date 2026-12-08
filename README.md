@@ -23,7 +23,7 @@ unchanged; PearWhispr is distributed under the same license. The full source is 
   priming prompt.
 - Term packs in Settings > Custom dictionary: 12 built-in vocabularies (development,
   design, business, freelancing, politics, finance, marketing, medical, legal,
-  AI & data science, gaming, Linux & pearOS), each 300-440 terms, all off by default.
+  AI & data science, gaming, Linux & pearOS), 60 key terms each, all off by default.
   Each pack has its own switch. Packs are copied to `~/.config/pearwhispr/term_packs/` on
   first use, where you can edit them (Edit button, Reset to default) or add your own
   (New pack…). Your own custom terms always go into the Whisper prompt first. Enabled

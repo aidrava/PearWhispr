@@ -29,6 +29,9 @@ CORRECTIONS_ENTRY_KEYS = frozenset({"heard", "replacement"})
 DEFAULT_MAX_TERMS = 200
 MAX_TERM_CHARACTERS = 200
 MAX_PROMPT_CHARACTERS = 2_000
+# Whisper keeps only ~224 prompt tokens; a long bare word list makes it loop.
+# ~480 characters of comma-separated terms stays well inside that budget.
+WHISPER_PROMPT_CHARACTERS = 480
 MAX_CORRECTIONS = 500
 MAX_CORRECTION_CHARACTERS = 500
 # A terms file beyond this bound is invalid everywhere rather than read in
@@ -573,13 +576,12 @@ class CustomDictionaryManager:
         prompt_terms: list[str] = []
         prompt_characters = 0
         for term in self._collect_bias_terms():
-            additional_characters = len(term) + (1 if prompt_terms else 0)
-            if prompt_characters + additional_characters > MAX_PROMPT_CHARACTERS:
-                logger.warning("Custom terms prompt reached %d characters", MAX_PROMPT_CHARACTERS)
+            additional_characters = len(term) + (2 if prompt_terms else 0)
+            if prompt_characters + additional_characters > WHISPER_PROMPT_CHARACTERS:
                 break
             prompt_terms.append(term)
             prompt_characters += additional_characters
-        return " ".join(prompt_terms) or None
+        return (", ".join(prompt_terms) + ".") if prompt_terms else None
 
     def get_corrections(self) -> list[dict[str, str]]:
         """Read corrections from JSON for every segment, failing closed on errors."""

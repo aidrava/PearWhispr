@@ -19,3 +19,5 @@ Keep upstream LICENSE/copyright notices. Document every divergence in README "ch
 ## Hardware notes (target: 2C/4T i3, UHD 620)
 - base.en f16 + 2 threads + dynamic audio_ctx is fastest; q5_1 is slower here; no Vulkan backend built.
 - Never delete models; edit config only with the service stopped.
+- Decoder loops: shortened audio_ctx + no temperature fallback can loop ("X X X…"). Guards: per-clip max_tokens (~6/s), _collapse_repetition, whisper prompt ≤480 chars comma-separated. Fallback (temperature_inc>0) fixes loops but costs 10-20 s here — avoid.
+- Term packs: keep small (60 terms); big prompts slow decoding and raise loop risk.

@@ -128,6 +128,42 @@ REMOTE_API_BIAS_MODES = ("auto", "context_bias", "prompt", "off")
 REMOTE_API_BIAS_REJECTED_STATUSES = frozenset({400, 413, 422})
 
 
+
+def _collapse_repetition(text: str, duration: float) -> str:
+    """Guard against whisper decoding loops ("a b c a b c a b c ...").
+
+    Keeps one copy of any 2-12 word phrase repeated 3+ times in a row, then
+    caps the word count at what can be spoken in the clip (~5 words/s).
+    """
+    words = text.split()
+    if len(words) < 6:
+        return text
+    out: list[str] = []
+    i = 0
+    while i < len(words):
+        collapsed = False
+        for n in range(2, 13):
+            chunk = [w.casefold().strip(".,!?") for w in words[i:i + n]]
+            if len(chunk) < n:
+                break
+            reps = 1
+            while [w.casefold().strip(".,!?") for w in words[i + reps * n:i + (reps + 1) * n]] == chunk:
+                reps += 1
+            if reps >= 3:
+                out.extend(words[i:i + n])
+                i += reps * n
+                collapsed = True
+                break
+        if not collapsed:
+            out.append(words[i])
+            i += 1
+    if duration > 0:
+        out = out[: int(duration * 5) + 8]
+    result = " ".join(out)
+    if result != text:
+        logger.warning("Removed a repetition loop from the transcript")
+    return result
+
 class RemoteApiResponseError(ValueError):
     """A remote API answered successfully but not in a transcription format."""
 
@@ -2211,6 +2247,9 @@ class SpeechRecognitionManager:
                 # margin, 64-frame steps) instead of always encoding 30 s.
                 _ctx = (int(len(audio_float) / 16000 * 50) + 30 + 63) // 64 * 64
                 transcribe_kwargs["audio_ctx"] = 0 if _ctx >= 1500 else max(128, _ctx)
+                # Cap decoding at ~6 tokens per second of audio: stops decoder loops early
+                # (a stuck loop otherwise runs to the 224-token limit and costs seconds).
+                transcribe_kwargs["max_tokens"] = int(len(audio_float) / 16000 * 6) + 12
                 segments = self.model.transcribe(audio_float, **transcribe_kwargs)
                 transcribe_duration = time.time() - transcribe_start
 
@@ -2222,7 +2261,7 @@ class SpeechRecognitionManager:
                     if filtered_text:
                         text_parts.append(filtered_text)
 
-            text = " ".join(text_parts).strip()
+            text = _collapse_repetition(" ".join(text_parts).strip(), duration)
             num_segments = len(text_parts)
 
             # Calculate RTF (Real-Time Factor)
